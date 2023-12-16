@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1039608632525",
+    "project_id": "onboard-2a64f",
+    "storage_bucket": "onboard-2a64f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1039608632525:android:1efe37dc9ba59fd8378584",
+        "android_client_info": {
+          "package_name": "com.example.progetto_esame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4nXqrxkQzf5NbAd8bl4yF8KnRYRmYiIQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

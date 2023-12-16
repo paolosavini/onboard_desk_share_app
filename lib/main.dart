@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
-  runApp(MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -12,16 +18,16 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: Color.fromARGB(255, 50, 163, 255),
+        backgroundColor: const Color.fromARGB(255, 50, 163, 255),
         appBar: AppBar(
-          title: Text("My App Bar"),
+          title: const Text("My App Bar"),
           backgroundColor: Colors.purple,
           elevation: 0,
-          leading: Icon(Icons.menu),
+          leading: const Icon(Icons.menu),
           actions: [
             IconButton(
               onPressed: () {},
-              icon: Icon(Icons.logout),
+              icon: const Icon(Icons.logout),
             ),
           ],
         ),
@@ -33,7 +39,7 @@ class MyApp extends StatelessWidget {
               color: Colors.green,
               borderRadius: BorderRadius.circular(20),
             ),
-            padding: EdgeInsets.all(25),
+            padding: const EdgeInsets.all(25),
             child: const Text(
               "Container",
               style: TextStyle(
