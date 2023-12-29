@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -28,10 +25,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
@@ -49,6 +43,15 @@ class DefaultFirebaseOptions {
     }
   }
 
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyBoP6LTLy6o-w0XFV_plXCqy9G3zG4Rhb8',
+    appId: '1:1039608632525:web:4ada997c87aea199378584',
+    messagingSenderId: '1039608632525',
+    projectId: 'onboard-2a64f',
+    authDomain: 'onboard-2a64f.firebaseapp.com',
+    storageBucket: 'onboard-2a64f.appspot.com',
+  );
+
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB4nXqrxkQzf5NbAd8bl4yF8KnRYRmYiIQ',
     appId: '1:1039608632525:android:1efe37dc9ba59fd8378584',
@@ -64,5 +67,14 @@ class DefaultFirebaseOptions {
     projectId: 'onboard-2a64f',
     storageBucket: 'onboard-2a64f.appspot.com',
     iosBundleId: 'com.example.progettoEsame',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyD3CrtLIpvt6hwEKL0igNdYMrXqS-UXxCM',
+    appId: '1:1039608632525:ios:1c73c5710b6c2a53378584',
+    messagingSenderId: '1039608632525',
+    projectId: 'onboard-2a64f',
+    storageBucket: 'onboard-2a64f.appspot.com',
+    iosBundleId: 'com.example.progettoEsame.RunnerTests',
   );
 }
