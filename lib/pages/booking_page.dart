@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:progetto_esame/components/bottom_buttons.dart';
-import 'package:progetto_esame/components/step_progress.dart';
+import 'package:progetto_esame/components/page_screen.dart';
 
 class BookingPage extends StatefulWidget {
-  const BookingPage({super.key});
+  const BookingPage({Key? key}) : super(key: key);
 
   @override
   State<BookingPage> createState() => _BookingPageState();
@@ -11,14 +11,30 @@ class BookingPage extends StatefulWidget {
 
 class _BookingPageState extends State<BookingPage> {
   final PageController _controller = PageController(initialPage: 0);
-  double _currentPage = 0;
+
+  // Definisci gli elenchi di titoli e sottotitoli per ogni step
+  final List<String> stepTitles = [
+    'Cosa vuoi prenotare?',
+    'Seleziona la data e l\'ora',
+    'Seleziona il posto',
+    'Sommario prenotazione',
+  ];
+
+  final List<String> stepSubtitles = [
+    'Seleziona cosa desideri prenotare',
+    'Scegli la data e l\'orario desiderati',
+    'Scegli il posto che preferisci',
+    'Rivedi e conferma la tua prenotazione',
+  ];
+
+  int _currentPage = 0;
 
   @override
   void initState() {
     super.initState();
     _controller.addListener(() {
       setState(() {
-        _currentPage = _controller.page!;
+        _currentPage = _controller.page!.round();
       });
     });
   }
@@ -26,30 +42,22 @@ class _BookingPageState extends State<BookingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Prenotiamo!'),
-        centerTitle: true,
-        titleSpacing: NavigationToolbar
-            .kMiddleSpacing, // Regola la spaziatura del titolo per centrarlo
-      ),
       body: Column(
         children: [
-          const SizedBox(
-            height: 20,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: StepProgress(currentStep: _currentPage, steps: 4),
+          const SizedBox(height: 20),
+          // Utilizza l'indice dello step attuale per ottenere titolo e sottotitolo dinamici
+          PageScreen(
+            title: stepTitles[_currentPage.toInt()],
+            subtitle: stepSubtitles[_currentPage.toInt()],
+            currentStep: _currentPage.round(),
           ),
           Expanded(
             child: PageView(
               controller: _controller,
-              children: const [
-                //PageScreen(title: 'Title', subTitle: 'Subtitle', pathImage: 'images/google.png')
-                Text('Step Page 1'),
-                Text('Step Page 2'),
-                Text('Step Page 3'),
-                Text('Step Page 4')
+              children: [
+                StepPage1(),
+                StepPage2(),
+                // Aggiungi altri widget personalizzati per gli altri step
               ],
             ),
           ),
@@ -57,9 +65,7 @@ class _BookingPageState extends State<BookingPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: BottomButtons(pageController: _controller),
           ),
-          const SizedBox(
-            height: 40,
-          )
+          const SizedBox(height: 40)
         ],
       ),
     );
