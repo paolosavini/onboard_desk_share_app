@@ -39,6 +39,7 @@ dependencies:
   firebase_auth: ^4.15.3
   font_awesome_flutter: ^10.6.0
   get: ^4.6.6
+  syncfusion_flutter_calendar: ^24.1.47
 
 dev_dependencies:
   flutter_test:

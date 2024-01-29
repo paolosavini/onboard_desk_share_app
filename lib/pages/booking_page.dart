@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:progetto_esame/components/bottom_buttons.dart';
 import 'package:progetto_esame/components/page_screen.dart';
-import 'package:progetto_esame/pages/step/StepPage1.dart';
+import 'package:progetto_esame/pages/step/first_step.dart';
+import 'package:progetto_esame/pages/step/second_step.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({Key? key}) : super(key: key);
@@ -56,18 +57,14 @@ class _BookingPageState extends State<BookingPage> {
             child: PageView(
               controller: _controller,
               children: const [
-                StepPage1(),
-                Text('StepPage2', style: TextStyle(fontSize: 20)),
+                FirstStep(),
+                SecondoStep(),
                 Text('StepPage3', style: TextStyle(fontSize: 20)),
                 Text('StepPage4', style: TextStyle(fontSize: 20)),
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: BottomButtons(pageController: _controller),
-          ),
-          const SizedBox(height: 40)
+          const SizedBox(height: 20)
         ],
       ),
     );

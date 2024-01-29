@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class StepPage1 extends StatelessWidget {
-  const StepPage1({Key? key}) : super(key: key);
+class FirstStep extends StatelessWidget {
+  const FirstStep({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
