@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:progetto_esame/components/bottom_buttons.dart';
 import 'package:progetto_esame/components/page_screen.dart';
+import 'package:progetto_esame/pages/step/StepPage1.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({Key? key}) : super(key: key);
@@ -54,10 +55,11 @@ class _BookingPageState extends State<BookingPage> {
           Expanded(
             child: PageView(
               controller: _controller,
-              children: [
+              children: const [
                 StepPage1(),
-                StepPage2(),
-                // Aggiungi altri widget personalizzati per gli altri step
+                Text('StepPage2', style: TextStyle(fontSize: 20)),
+                Text('StepPage3', style: TextStyle(fontSize: 20)),
+                Text('StepPage4', style: TextStyle(fontSize: 20)),
               ],
             ),
           ),
