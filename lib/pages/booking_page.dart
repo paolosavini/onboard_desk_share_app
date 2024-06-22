@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:progetto_esame/components/bottom_buttons.dart';
 import 'package:progetto_esame/components/page_screen.dart';
 import 'package:progetto_esame/pages/step/first_step.dart';
 import 'package:progetto_esame/pages/step/second_step.dart';

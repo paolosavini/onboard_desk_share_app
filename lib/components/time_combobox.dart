@@ -8,7 +8,7 @@ class TimeComboBox extends StatefulWidget {
       : super(key: key);
 
   @override
-  _TimeComboBoxState createState() => _TimeComboBoxState();
+  State<TimeComboBox> createState() => _TimeComboBoxState();
 }
 
 class _TimeComboBoxState extends State<TimeComboBox> {

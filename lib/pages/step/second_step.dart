@@ -6,7 +6,7 @@ class SecondoStep extends StatefulWidget {
   const SecondoStep({Key? key}) : super(key: key);
 
   @override
-  _SecondoStepState createState() => _SecondoStepState();
+  State<SecondoStep> createState() => _SecondoStepState();
 }
 
 class _SecondoStepState extends State<SecondoStep> {
