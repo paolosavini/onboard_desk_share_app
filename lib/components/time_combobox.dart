@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class TimeComboBox extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final String? initialValue;
+  final List<String> timeOptions;
 
-  const TimeComboBox({Key? key, this.onChanged, this.initialValue})
+  const TimeComboBox(
+      {Key? key, this.onChanged, this.initialValue, required this.timeOptions})
       : super(key: key);
 
   @override
@@ -13,16 +15,17 @@ class TimeComboBox extends StatefulWidget {
 
 class _TimeComboBoxState extends State<TimeComboBox> {
   late String _selectedTime;
-  final List<String> _timeOptions = List.generate(
-    12,
-    (index) => '${index + 8}:00',
-  );
 
   @override
   void initState() {
     super.initState();
-    _selectedTime =
-        widget.initialValue ?? _timeOptions.first; // Imposta il valore iniziale
+    // Assicura che ci sia almeno un'opzione disponibile
+    if (widget.timeOptions.isNotEmpty) {
+      _selectedTime = widget.initialValue ?? widget.timeOptions.first;
+    } else {
+      // Assegna un valore predefinito se l'elenco è vuoto
+      _selectedTime = '';
+    }
   }
 
   @override
@@ -32,7 +35,7 @@ class _TimeComboBoxState extends State<TimeComboBox> {
       isExpanded: false,
       // Imposta la altezza massima del combobox una volta premuto
       menuMaxHeight: 150,
-      value: _selectedTime,
+      value: _selectedTime.isNotEmpty ? _selectedTime : null,
       onChanged: (String? newValue) {
         setState(() {
           _selectedTime = newValue!;
@@ -41,7 +44,7 @@ class _TimeComboBoxState extends State<TimeComboBox> {
           widget.onChanged!(_selectedTime);
         }
       },
-      items: _timeOptions.map<DropdownMenuItem<String>>((String value) {
+      items: widget.timeOptions.map<DropdownMenuItem<String>>((String value) {
         return DropdownMenuItem<String>(
           value: value,
           child: Text(value),

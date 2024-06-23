@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:progetto_esame/components/page_screen.dart';
+import 'package:progetto_esame/pages/booking_details.dart';
 import 'package:progetto_esame/pages/step/first_step.dart';
 import 'package:progetto_esame/pages/step/second_step.dart';
+import 'package:progetto_esame/pages/step/third_step.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({Key? key}) : super(key: key);
@@ -13,7 +15,7 @@ class BookingPage extends StatefulWidget {
 class _BookingPageState extends State<BookingPage> {
   final PageController _controller = PageController(initialPage: 0);
 
-  // Definisci gli elenchi di titoli e sottotitoli per ogni step
+// Definisco gli elenchi dei titoli e sottotitoli per ogni step
   final List<String> stepTitles = [
     'Cosa vuoi prenotare?',
     'Seleziona la data e l\'ora',
@@ -29,6 +31,7 @@ class _BookingPageState extends State<BookingPage> {
   ];
 
   int _currentPage = 0;
+  BookingDetails bookingDetails = BookingDetails();
 
   @override
   void initState() {
@@ -46,7 +49,7 @@ class _BookingPageState extends State<BookingPage> {
       body: Column(
         children: [
           const SizedBox(height: 20),
-          // Utilizza l'indice dello step attuale per ottenere titolo e sottotitolo dinamici
+          // Utilizzo l'indice dello step attuale per ottenere titolo e sottotitolo dinamicamente
           PageScreen(
             title: stepTitles[_currentPage.toInt()],
             subtitle: stepSubtitles[_currentPage.toInt()],
@@ -55,11 +58,17 @@ class _BookingPageState extends State<BookingPage> {
           Expanded(
             child: PageView(
               controller: _controller,
-              children: const [
-                FirstStep(),
-                SecondoStep(),
-                Text('StepPage3', style: TextStyle(fontSize: 20)),
-                Text('StepPage4', style: TextStyle(fontSize: 20)),
+              children: [
+                FirstStep(
+                    bookingDetails: bookingDetails,
+                    pageController: _controller),
+                SecondStep(
+                    bookingDetails: bookingDetails,
+                    pageController: _controller),
+                ThirdStep(
+                    bookingDetails: bookingDetails,
+                    pageController: _controller),
+                const Text('StepPage4', style: TextStyle(fontSize: 20)),
               ],
             ),
           ),
