@@ -5,28 +5,52 @@ class PageScreen extends StatelessWidget {
   final String title;
   final String subtitle;
   final int currentStep;
+  final VoidCallback? onBackPressed;
 
   const PageScreen({
     Key? key,
     required this.title,
     required this.subtitle,
     required this.currentStep,
+    this.onBackPressed,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Stack(
+            alignment: Alignment.centerLeft,
+            children: [
+              if (onBackPressed != null)
+                Positioned(
+                  left: 0,
+                  child: IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    onPressed: onBackPressed,
+                  ),
+                ),
+              Center(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Column(
             children: [
-              Text(
-                title,
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
               DashedLine(
                 totalSteps: 4,
                 currentStep: currentStep,
@@ -35,6 +59,7 @@ class PageScreen extends StatelessWidget {
               Text(
                 subtitle,
                 style: const TextStyle(fontSize: 14),
+                textAlign: TextAlign.center,
               ),
             ],
           ),

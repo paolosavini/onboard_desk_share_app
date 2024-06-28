@@ -6,7 +6,7 @@ import 'package:progetto_esame/pages/profile_page.dart';
 import 'package:progetto_esame/pages/home_page.dart';
 
 class MainLayout extends StatefulWidget {
-  MainLayout({Key? key}) : super(key: key);
+  MainLayout({super.key});
 
   final user = FirebaseAuth.instance.currentUser!;
 

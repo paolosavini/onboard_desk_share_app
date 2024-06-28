@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BottomButtons extends StatelessWidget {
-  const BottomButtons({Key? key, required this.pageController})
-      : super(key: key);
+  const BottomButtons({super.key, required this.pageController});
 
   final PageController pageController;
 

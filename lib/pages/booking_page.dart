@@ -6,7 +6,7 @@ import 'package:progetto_esame/pages/step/second_step.dart';
 import 'package:progetto_esame/pages/step/third_step.dart';
 
 class BookingPage extends StatefulWidget {
-  const BookingPage({Key? key}) : super(key: key);
+  const BookingPage({super.key});
 
   @override
   State<BookingPage> createState() => _BookingPageState();
@@ -27,7 +27,7 @@ class _BookingPageState extends State<BookingPage> {
     'Seleziona cosa desideri prenotare',
     'Scegli la data e l\'orario desiderati',
     'Scegli il posto che preferisci',
-    'Rivedi e conferma la tua prenotazione',
+    'Ricontrolla e conferma la tua prenotazione',
   ];
 
   int _currentPage = 0;
@@ -43,6 +43,15 @@ class _BookingPageState extends State<BookingPage> {
     });
   }
 
+  void _goToPreviousStep() {
+    if (_currentPage > 0) {
+      _controller.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,10 +63,13 @@ class _BookingPageState extends State<BookingPage> {
             title: stepTitles[_currentPage.toInt()],
             subtitle: stepSubtitles[_currentPage.toInt()],
             currentStep: _currentPage.round(),
+            onBackPressed: _currentPage > 0 ? _goToPreviousStep : null,
           ),
           Expanded(
             child: PageView(
               controller: _controller,
+              // Disabilito lo swipe
+              physics: const NeverScrollableScrollPhysics(),
               children: [
                 FirstStep(
                     bookingDetails: bookingDetails,

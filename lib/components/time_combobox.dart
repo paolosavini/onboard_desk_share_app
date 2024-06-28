@@ -6,8 +6,10 @@ class TimeComboBox extends StatefulWidget {
   final List<String> timeOptions;
 
   const TimeComboBox(
-      {Key? key, this.onChanged, this.initialValue, required this.timeOptions})
-      : super(key: key);
+      {super.key,
+      this.onChanged,
+      this.initialValue,
+      required this.timeOptions});
 
   @override
   State<TimeComboBox> createState() => _TimeComboBoxState();

@@ -9,14 +9,14 @@ class DashedLine extends StatelessWidget {
   final double lineHeight;
 
   const DashedLine({
-    Key? key,
+    super.key,
     required this.totalSteps,
     required this.currentStep,
     this.activeColor = Colors.blue,
     this.inactiveColor = Colors.grey,
     this.lineWidth = 4,
     this.lineHeight = 4,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

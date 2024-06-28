@@ -1,3 +1,4 @@
+import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:progetto_esame/pages/booking_details.dart';
 import 'package:progetto_esame/components/time_combobox.dart';
@@ -8,8 +9,7 @@ class SecondStep extends StatefulWidget {
   final PageController pageController;
 
   const SecondStep(
-      {Key? key, required this.bookingDetails, required this.pageController})
-      : super(key: key);
+      {super.key, required this.bookingDetails, required this.pageController});
 
   @override
   State<SecondStep> createState() => _SecondStepState();
@@ -29,8 +29,8 @@ class _SecondStepState extends State<SecondStep> {
   void initState() {
     super.initState();
     // Valori predefiniti
-    startTime = allTimeOptions.first;
-    endTime = allTimeOptions.last;
+    startTime = '08:00';
+    endTime = '09:00';
     _updateStartTimeOptions(endTime!);
     _updateEndTimeOptions(startTime!);
   }
@@ -59,6 +59,20 @@ class _SecondStepState extends State<SecondStep> {
         endTime = endTimeOptions.first;
       }
     });
+  }
+
+  void _showErrorMessage(String message) {
+    Flushbar(
+      message: message,
+      backgroundColor: Colors.red,
+      messageColor: Colors.white,
+      duration: const Duration(seconds: 3),
+      flushbarPosition: FlushbarPosition.TOP,
+      icon: const Icon(
+        Icons.error,
+        color: Colors.white,
+      ),
+    ).show(context);
   }
 
   @override
@@ -130,13 +144,22 @@ class _SecondStepState extends State<SecondStep> {
             width: screenWidth * 0.8,
             child: ElevatedButton(
               onPressed: () {
-                widget.bookingDetails.selectedDate = selectedDate;
-                widget.bookingDetails.startTime = startTime;
-                widget.bookingDetails.endTime = endTime;
-                // Naviga al passo successivo
-                widget.pageController.nextPage(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut);
+                if (selectedDate == null &&
+                    startTime == null &&
+                    endTime == null) {
+                  _showErrorMessage('Compila tutti i campi prima di procedere');
+                } else if (selectedDate == null) {
+                  _showErrorMessage(
+                      'Seleziona la data per la tua prenotazione');
+                } else {
+                  widget.bookingDetails.selectedDate = selectedDate;
+                  widget.bookingDetails.startTime = startTime;
+                  widget.bookingDetails.endTime = endTime;
+                  // Naviga al passo successivo
+                  widget.pageController.nextPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut);
+                }
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(

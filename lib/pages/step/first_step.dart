@@ -6,8 +6,7 @@ class FirstStep extends StatelessWidget {
   final PageController pageController;
 
   const FirstStep(
-      {Key? key, required this.bookingDetails, required this.pageController})
-      : super(key: key);
+      {super.key, required this.bookingDetails, required this.pageController});
 
   @override
   Widget build(BuildContext context) {

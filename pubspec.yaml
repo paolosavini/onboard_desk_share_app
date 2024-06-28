@@ -41,6 +41,7 @@ dependencies:
   get: ^4.6.6
   syncfusion_flutter_calendar: ^24.1.47
   firebase_database: ^10.4.4
+  another_flushbar: ^1.10.24
 
 dev_dependencies:
   flutter_test:

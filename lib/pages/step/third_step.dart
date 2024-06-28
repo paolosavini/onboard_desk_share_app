@@ -6,8 +6,7 @@ class ThirdStep extends StatelessWidget {
   final PageController pageController;
 
   const ThirdStep(
-      {Key? key, required this.bookingDetails, required this.pageController})
-      : super(key: key);
+      {super.key, required this.bookingDetails, required this.pageController});
 
   @override
   Widget build(BuildContext context) {
