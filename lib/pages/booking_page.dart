@@ -4,6 +4,8 @@ import 'package:progetto_esame/pages/booking_details.dart';
 import 'package:progetto_esame/pages/step/first_step.dart';
 import 'package:progetto_esame/pages/step/second_step.dart';
 import 'package:progetto_esame/pages/step/third_step.dart';
+import 'package:progetto_esame/pages/step/building_details_step.dart';
+import 'package:progetto_esame/pages/step/summary_step.dart';
 
 class BookingPage extends StatefulWidget {
   const BookingPage({super.key});
@@ -19,7 +21,8 @@ class _BookingPageState extends State<BookingPage> {
   final List<String> stepTitles = [
     'Cosa vuoi prenotare?',
     'Seleziona la data e l\'ora',
-    'Seleziona il posto',
+    'Seleziona l\'edificio',
+    'Dettagli dell\'edificio',
     'Sommario prenotazione',
   ];
 
@@ -27,6 +30,7 @@ class _BookingPageState extends State<BookingPage> {
     'Seleziona cosa desideri prenotare',
     'Scegli la data e l\'orario desiderati',
     'Scegli il posto che preferisci',
+    'Visualizza i dettagli dell\'edificio',
     'Ricontrolla e conferma la tua prenotazione',
   ];
 
@@ -63,6 +67,7 @@ class _BookingPageState extends State<BookingPage> {
             title: stepTitles[_currentPage.toInt()],
             subtitle: stepSubtitles[_currentPage.toInt()],
             currentStep: _currentPage.round(),
+            totalSteps: 5,
             onBackPressed: _currentPage > 0 ? _goToPreviousStep : null,
           ),
           Expanded(
@@ -80,7 +85,12 @@ class _BookingPageState extends State<BookingPage> {
                 ThirdStep(
                     bookingDetails: bookingDetails,
                     pageController: _controller),
-                const Text('StepPage4', style: TextStyle(fontSize: 20)),
+                BuildingDetailsStep(
+                    bookingDetails: bookingDetails,
+                    pageController: _controller),
+                SummaryStep(
+                    bookingDetails: bookingDetails,
+                    pageController: _controller),
               ],
             ),
           ),

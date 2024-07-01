@@ -5,6 +5,7 @@ class PageScreen extends StatelessWidget {
   final String title;
   final String subtitle;
   final int currentStep;
+  final int totalSteps;
   final VoidCallback? onBackPressed;
 
   const PageScreen({
@@ -12,6 +13,7 @@ class PageScreen extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.currentStep,
+    required this.totalSteps,
     this.onBackPressed,
   }) : super(key: key);
 
@@ -52,7 +54,7 @@ class PageScreen extends StatelessWidget {
           child: Column(
             children: [
               DashedLine(
-                totalSteps: 4,
+                totalSteps: totalSteps,
                 currentStep: currentStep,
               ),
               const SizedBox(height: 8),

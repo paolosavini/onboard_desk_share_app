@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:progetto_esame/pages/booking_details.dart';
-import 'package:progetto_esame/pages/step/building_details_page.dart';
 
 class ThirdStep extends StatelessWidget {
   final BookingDetails bookingDetails;
@@ -41,27 +40,6 @@ class ThirdStep extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            /*
-            Text(
-              'Tipo di prenotazione: ${bookingDetails.itemType}',
-              style: const TextStyle(fontSize: 20),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Data selezionata: ${bookingDetails.selectedDate?.toLocal().toString().split(' ')[0]}',
-              style: const TextStyle(fontSize: 20),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Orario Inizio: ${bookingDetails.startTime}',
-              style: const TextStyle(fontSize: 20),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Orario Fine: ${bookingDetails.endTime}',
-              style: const TextStyle(fontSize: 20),
-            ),
-            const SizedBox(height: 20),*/
             Expanded(
               child: StreamBuilder<QuerySnapshot>(
                 stream: _getEdificiStream(),
@@ -73,7 +51,7 @@ class ThirdStep extends StatelessWidget {
                     return Center(child: Text('Error: ${snapshot.error}'));
                   }
                   if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                    return const Center(child: Text('No buildings found'));
+                    return const Center(child: Text('Edifici non trovati'));
                   }
 
                   final edifici = snapshot.data!.docs;
@@ -84,18 +62,16 @@ class ThirdStep extends StatelessWidget {
                       final nome = edificio['Nome'];
                       final id = edificio.id;
                       if (nome == null) {
-                        return const Text('Unnamed building');
+                        return const Text('Edificio senza nome');
                       }
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: ElevatedButton(
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    BuildingDetailsPage(buildingId: id),
-                              ),
+                            bookingDetails.selectedBuildingId = id;
+                            pageController.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
                             );
                           },
                           style: ElevatedButton.styleFrom(
