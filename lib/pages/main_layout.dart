@@ -19,7 +19,6 @@ class _MainLayoutState extends State<MainLayout> {
     FirebaseAuth.instance.signOut();
   }
 
-  //variable declaration
   int currentPage = 0;
   final PageController _page = PageController();
   @override

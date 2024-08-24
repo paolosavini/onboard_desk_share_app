@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 import 'package:progetto_esame/pages/booking_details.dart';
 
-class BuildingDetailsStep extends StatelessWidget {
+class BuildingDetailsStep extends StatefulWidget {
   final BookingDetails bookingDetails;
   final PageController pageController;
 
@@ -13,6 +13,11 @@ class BuildingDetailsStep extends StatelessWidget {
     required this.pageController,
   });
 
+  @override
+  BuildingDetailsStepState createState() => BuildingDetailsStepState();
+}
+
+class BuildingDetailsStepState extends State<BuildingDetailsStep> {
   DateTime combineDateAndTime(DateTime date, String time) {
     final timeParts = time.split(":");
     final hours = int.parse(timeParts[0]);
@@ -23,7 +28,7 @@ class BuildingDetailsStep extends StatelessWidget {
   Future<int> _getRemainingCount(
       String buildingId, String buildingName, String itemType) async {
     String formattedDate =
-        DateFormat('yyyy-MM-dd').format(bookingDetails.selectedDate!);
+        DateFormat('yyyy-MM-dd').format(widget.bookingDetails.selectedDate!);
 
     // Recupera le prenotazioni esistenti per l'edificio selezionato
     QuerySnapshot reservationsSnapshot = await FirebaseFirestore.instance
@@ -36,9 +41,9 @@ class BuildingDetailsStep extends StatelessWidget {
     int bookedCount = 0;
 
     DateTime startTime = combineDateAndTime(
-        bookingDetails.selectedDate!, bookingDetails.startTime!);
+        widget.bookingDetails.selectedDate!, widget.bookingDetails.startTime!);
     DateTime endTime = combineDateAndTime(
-        bookingDetails.selectedDate!, bookingDetails.endTime!);
+        widget.bookingDetails.selectedDate!, widget.bookingDetails.endTime!);
 
     for (var reservation in reservationsSnapshot.docs) {
       var reservationData = reservation.data() as Map<String, dynamic>;
@@ -72,13 +77,52 @@ class BuildingDetailsStep extends StatelessWidget {
     return remainingCount;
   }
 
+  void _showPiantinaDialog(BuildContext context, String piantinaUrl) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          insetPadding: EdgeInsets.zero,
+          child: Stack(
+            children: [
+              FractionallySizedBox(
+                widthFactor: 1.0,
+                heightFactor: 0.8,
+                alignment: Alignment.center,
+                child: Container(
+                  color: Colors.black,
+                  child: Center(
+                    child: Image.network(piantinaUrl),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 10,
+                right: 10,
+                child: IconButton(
+                  icon: const Icon(Icons.close, color: Colors.white),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Ottengo la larghezza dello schermo
+    double screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       body: FutureBuilder<DocumentSnapshot>(
         future: FirebaseFirestore.instance
             .collection('edifici')
-            .doc(bookingDetails.selectedBuildingId)
+            .doc(widget.bookingDetails.selectedBuildingId)
             .get(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -110,9 +154,13 @@ class BuildingDetailsStep extends StatelessWidget {
                     children: [
                       const TextSpan(
                         text: 'Nome: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 20),
                       ),
-                      TextSpan(text: nome),
+                      TextSpan(
+                        text: nome,
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ],
                   ),
                 ),
@@ -123,9 +171,13 @@ class BuildingDetailsStep extends StatelessWidget {
                     children: [
                       const TextSpan(
                         text: 'Indirizzo: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 20),
                       ),
-                      TextSpan(text: indirizzo),
+                      TextSpan(
+                        text: indirizzo,
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ],
                   ),
                 ),
@@ -136,9 +188,13 @@ class BuildingDetailsStep extends StatelessWidget {
                     children: [
                       const TextSpan(
                         text: 'Piani: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 20),
                       ),
-                      TextSpan(text: piani.toString()),
+                      TextSpan(
+                        text: piani.toString(),
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ],
                   ),
                 ),
@@ -149,9 +205,13 @@ class BuildingDetailsStep extends StatelessWidget {
                     children: [
                       const TextSpan(
                         text: 'Sale: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 20),
                       ),
-                      TextSpan(text: sale.toString()),
+                      TextSpan(
+                        text: sale.toString(),
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ],
                   ),
                 ),
@@ -162,16 +222,22 @@ class BuildingDetailsStep extends StatelessWidget {
                     children: [
                       const TextSpan(
                         text: 'Scrivanie: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 20),
                       ),
-                      TextSpan(text: scrivanie.toString()),
+                      TextSpan(
+                        text: scrivanie.toString(),
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 20),
                 FutureBuilder<int>(
-                  future: _getRemainingCount(bookingDetails.selectedBuildingId!,
-                      nome, bookingDetails.itemType!),
+                  future: _getRemainingCount(
+                      widget.bookingDetails.selectedBuildingId!,
+                      nome,
+                      widget.bookingDetails.itemType!),
                   builder: (context, remainingSnapshot) {
                     if (remainingSnapshot.connectionState ==
                         ConnectionState.waiting) {
@@ -185,7 +251,7 @@ class BuildingDetailsStep extends StatelessWidget {
                     }
 
                     String remainingText =
-                        bookingDetails.itemType == 'Sala riunioni'
+                        widget.bookingDetails.itemType == 'Sala riunioni'
                             ? 'SALE RIMANENTI: '
                             : 'SCRIVANIE RIMANENTI: ';
 
@@ -195,9 +261,13 @@ class BuildingDetailsStep extends StatelessWidget {
                         children: [
                           TextSpan(
                             text: remainingText,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 20),
                           ),
-                          TextSpan(text: remainingSnapshot.data.toString()),
+                          TextSpan(
+                            text: remainingSnapshot.data.toString(),
+                            style: const TextStyle(fontSize: 20),
+                          ),
                         ],
                       ),
                     );
@@ -205,8 +275,44 @@ class BuildingDetailsStep extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 piantinaUrl != null
-                    ? Image.network(piantinaUrl)
+                    ? ElevatedButton(
+                        onPressed: () {
+                          _showPiantinaDialog(context, piantinaUrl);
+                        },
+                        child: const Text('Mostra la piantina'),
+                      )
                     : const Text('Piantina non disponibile'),
+                const SizedBox(height: 40),
+                Center(
+                  child: SizedBox(
+                    // Utilizza il 80% della larghezza dello schermo
+                    width: screenWidth * 0.8,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        widget.bookingDetails.selectedBuildingName = nome;
+                        widget.bookingDetails.selectedBuildingAddress =
+                            indirizzo;
+                        widget.pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                      ),
+                      child: const Text(
+                        'Conferma Edificio',
+                        style: TextStyle(
+                          fontSize: 20,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           );

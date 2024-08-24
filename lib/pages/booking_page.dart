@@ -90,7 +90,10 @@ class _BookingPageState extends State<BookingPage> {
                     pageController: _controller),
                 SummaryStep(
                     bookingDetails: bookingDetails,
-                    pageController: _controller),
+                    pageController: _controller,
+                    onNavigateToPage: (index) {
+                      _controller.jumpToPage(index);
+                    }),
               ],
             ),
           ),
