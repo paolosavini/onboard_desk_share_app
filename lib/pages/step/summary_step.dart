@@ -6,7 +6,7 @@ import 'package:progetto_esame/pages/booking_details.dart';
 class SummaryStep extends StatefulWidget {
   final BookingDetails bookingDetails;
   final PageController pageController;
-  final Function(int) onNavigateToPage;
+  final Function onNavigateToPage;
 
   const SummaryStep({
     super.key,
@@ -62,9 +62,13 @@ class _SummaryStepState extends State<SummaryStep> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
+          backgroundColor: Colors.blue,
           content: Row(
             children: [
-              Icon(Icons.thumb_up),
+              Icon(
+                Icons.thumb_up,
+                color: Colors.white,
+              ),
               SizedBox(
                 width: 20,
               ),
@@ -76,7 +80,7 @@ class _SummaryStepState extends State<SummaryStep> {
 
       // Naviga alla home_page utilizzando il callback
       // 0 è l'indice della prima step page nel PageView
-      widget.onNavigateToPage(0);
+      widget.onNavigateToPage();
     } catch (e) {
       // Mostra un errore se qualcosa va storto
       if (!mounted) return;

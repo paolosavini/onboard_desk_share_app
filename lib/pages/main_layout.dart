@@ -15,12 +15,20 @@ class MainLayout extends StatefulWidget {
 }
 
 class _MainLayoutState extends State<MainLayout> {
+  int currentPage = 0;
+  final PageController _page = PageController();
+
   void signUserOut() {
     FirebaseAuth.instance.signOut();
   }
 
-  int currentPage = 0;
-  final PageController _page = PageController();
+  void navigateToHomePage() {
+    setState(() {
+      currentPage = 0;
+      _page.jumpToPage(0); // Passa alla HomePage (indice 0)
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,10 +49,10 @@ class _MainLayoutState extends State<MainLayout> {
             currentPage = value;
           });
         }),
-        children: const <Widget>[
-          HomePage(),
-          BookingPage(),
-          ProfilePage(),
+        children: <Widget>[
+          const HomePage(),
+          BookingPage(onNavigateToPage: navigateToHomePage),
+          const ProfilePage(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

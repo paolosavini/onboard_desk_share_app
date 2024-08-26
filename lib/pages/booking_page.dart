@@ -8,7 +8,9 @@ import 'package:progetto_esame/pages/step/building_details_step.dart';
 import 'package:progetto_esame/pages/step/summary_step.dart';
 
 class BookingPage extends StatefulWidget {
-  const BookingPage({super.key});
+  final Function onNavigateToPage;
+
+  const BookingPage({super.key, required this.onNavigateToPage});
 
   @override
   State<BookingPage> createState() => _BookingPageState();
@@ -89,11 +91,10 @@ class _BookingPageState extends State<BookingPage> {
                     bookingDetails: bookingDetails,
                     pageController: _controller),
                 SummaryStep(
-                    bookingDetails: bookingDetails,
-                    pageController: _controller,
-                    onNavigateToPage: (index) {
-                      _controller.jumpToPage(index);
-                    }),
+                  bookingDetails: bookingDetails,
+                  pageController: _controller,
+                  onNavigateToPage: widget.onNavigateToPage,
+                ),
               ],
             ),
           ),
