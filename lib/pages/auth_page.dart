@@ -14,7 +14,7 @@ class AuthPage extends StatelessWidget {
         builder: (context, snapshot) {
           // l'utente è loggato
           if (snapshot.hasData) {
-            return MainLayout();
+            return const MainLayout();
           }
 
           // l'utente NON è loggato

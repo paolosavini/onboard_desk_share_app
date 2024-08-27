@@ -63,7 +63,7 @@ class _BookingPageState extends State<BookingPage> {
     return Scaffold(
       body: Column(
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: 40),
           // Utilizzo l'indice dello step attuale per ottenere titolo e sottotitolo dinamicamente
           PageScreen(
             title: stepTitles[_currentPage.toInt()],

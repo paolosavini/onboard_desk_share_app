@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:progetto_esame/pages/booking_page.dart';
@@ -6,9 +5,7 @@ import 'package:progetto_esame/pages/profile_page.dart';
 import 'package:progetto_esame/pages/home_page.dart';
 
 class MainLayout extends StatefulWidget {
-  MainLayout({super.key});
-
-  final user = FirebaseAuth.instance.currentUser!;
+  const MainLayout({super.key});
 
   @override
   State<MainLayout> createState() => _MainLayoutState();
@@ -17,10 +14,6 @@ class MainLayout extends StatefulWidget {
 class _MainLayoutState extends State<MainLayout> {
   int currentPage = 0;
   final PageController _page = PageController();
-
-  void signUserOut() {
-    FirebaseAuth.instance.signOut();
-  }
 
   void navigateToHomePage() {
     setState(() {
@@ -33,15 +26,6 @@ class _MainLayoutState extends State<MainLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[300],
-      appBar: AppBar(
-        backgroundColor: Colors.grey[900],
-        actions: [
-          IconButton(
-            onPressed: signUserOut,
-            icon: const Icon(Icons.logout),
-          )
-        ],
-      ),
       body: PageView(
         controller: _page,
         onPageChanged: ((value) {

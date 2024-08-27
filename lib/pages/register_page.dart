@@ -44,11 +44,10 @@ class _RegisterPageState extends State<RegisterPage> {
             // Popola i dati dell'utente nel nodo del database
             userRef.set({
               'email': user.email,
-              //TODO Altri dati dell'utente se necessario
-              //"name": "Nome Utente",
-              //"profile_image": "url_immagine_profilo",
-              //"friends": {
-              //"friend_id_1": true,
+              "name": user.email!.split('@')[0],
+              "profile_image": "",
+              "friends": {},
+              'created_at': DateTime.now().toIso8601String(),
             });
           }
         });
