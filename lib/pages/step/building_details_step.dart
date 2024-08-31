@@ -69,9 +69,8 @@ class BuildingDetailsStepState extends State<BuildingDetailsStep> {
         .get();
 
     var buildingData = buildingSnapshot.data() as Map<String, dynamic>;
-    int totalItems = itemType == 'Sala riunioni'
-        ? buildingData['Sale']
-        : buildingData['Scrivanie'];
+    int totalItems =
+        itemType == 'Sala' ? buildingData['Sale'] : buildingData['Scrivanie'];
 
     int remainingCount = totalItems - bookedCount;
     return remainingCount;
@@ -251,7 +250,7 @@ class BuildingDetailsStepState extends State<BuildingDetailsStep> {
                     }
 
                     String remainingText =
-                        widget.bookingDetails.itemType == 'Sala riunioni'
+                        widget.bookingDetails.itemType == 'Sala'
                             ? 'SALE RIMANENTI: '
                             : 'SCRIVANIE RIMANENTI: ';
 

@@ -22,37 +22,38 @@ class _RegisterPageState extends State<RegisterPage> {
   // Creazione di un riferimento al database Firebase Realtime
   final FirebaseDatabase database = FirebaseDatabase.instance;
 
-  //sign user up method
   void signUserUp() async {
-    // provo a creare l'utente
+    // Provo a creare l'utente
     try {
-      // controllo se le password coincidono
+      // Controllo se le password coincidono
       if (passwordController.text == confirmPasswordController.text) {
-        await FirebaseAuth.instance.createUserWithEmailAndPassword(
-            email: emailController.text, password: passwordController.text);
+        // Creo un nuovo utente con email e password
+        UserCredential userCredential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+                email: emailController.text, password: passwordController.text);
 
-        // Chiamata quando l'utente viene autenticato
-        FirebaseAuth.instance.authStateChanges().listen((User? user) {
-          if (user != null) {
-            // Ottieni l'ID dell'utente appena registrato
-            String userId = user.uid;
+        // Ottiene l'utente registrato
+        User? user = userCredential.user;
 
-            // Crea un riferimento al nodo dell'utente nel database
-            DatabaseReference userRef =
-                database.ref().child('users').child(userId);
+        if (user != null) {
+          // Ottieni l'ID dell'utente appena registrato
+          String userId = user.uid;
 
-            // Popola i dati dell'utente nel nodo del database
-            userRef.set({
-              'email': user.email,
-              "name": user.email!.split('@')[0],
-              "profile_image": "",
-              "friends": {},
-              'created_at': DateTime.now().toIso8601String(),
-            });
-          }
-        });
+          // Crea un riferimento al nodo dell'utente nel database
+          DatabaseReference userRef =
+              database.ref().child('users').child(userId);
+
+          // Popola i dati dell'utente nel nodo del database
+          await userRef.set({
+            'email': user.email,
+            "name": user.email!.split('@')[0],
+            "profile_image": "",
+            "friends": {},
+            'created_at': DateTime.now().toIso8601String(),
+          });
+        }
       } else {
-        // mostro l'errore
+        // Mostro l'errore
         errorMessage("Le password non coincidono!");
       }
     } on FirebaseAuthException catch (e) {

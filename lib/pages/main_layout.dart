@@ -58,11 +58,11 @@ class _MainLayoutState extends State<MainLayout> {
           ),
           BottomNavigationBarItem(
             icon: FaIcon(FontAwesomeIcons.solidCalendarCheck),
-            label: 'Booking',
+            label: 'Prenota',
           ),
           BottomNavigationBarItem(
             icon: FaIcon(FontAwesomeIcons.solidUser),
-            label: 'Profile',
+            label: 'Profilo',
           ),
         ],
       ),

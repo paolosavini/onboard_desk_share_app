@@ -16,12 +16,12 @@ class ThirdStep extends StatelessWidget {
   Stream<QuerySnapshot> _getEdificiStream() {
     String filterField;
 
-    if (bookingDetails.itemType == 'Sala riunioni') {
+    if (bookingDetails.itemType == 'Sala') {
       filterField = 'Sale';
     } else if (bookingDetails.itemType == 'Scrivania') {
       filterField = 'Scrivanie';
     } else {
-      // Se il tipo di prenotazione non è né 'Sala riunioni' né 'Scrivania', ritorna tutti gli edifici
+      // Se il tipo di prenotazione non è né 'Sala' né 'Scrivania', ritorna tutti gli edifici
       return FirebaseFirestore.instance.collection('edifici').snapshots();
     }
 

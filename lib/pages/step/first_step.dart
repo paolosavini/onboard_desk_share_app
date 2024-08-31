@@ -64,7 +64,7 @@ class FirstStep extends StatelessWidget {
             width: screenWidth * 0.9,
             child: ElevatedButton(
               onPressed: () {
-                bookingDetails.itemType = 'Sala riunioni';
+                bookingDetails.itemType = 'Sala';
                 // Naviga al passo successivo
                 pageController.nextPage(
                     duration: const Duration(milliseconds: 300),
@@ -81,7 +81,7 @@ class FirstStep extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text(
-                    'Sala riunioni',
+                    'Sala',
                     style: TextStyle(
                       fontSize: 20,
                       color: Colors.black,

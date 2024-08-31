@@ -1,64 +1,25 @@
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
-}
-
-class _ProfilePageState extends State<ProfilePage> {
-  late User user; // Variabile per l'utente autenticato
-  late DatabaseReference userRef; // Riferimento al nodo utente nel database
-  String profileImageUrl = ''; // URL immagine profilo (placeholder per ora)
-  String userName = ''; // Nome utente da Firebase Realtime Database
-  Map<String, dynamic> friends = {}; // Lista amici
-
-  @override
-  void initState() {
-    super.initState();
-    user = FirebaseAuth.instance.currentUser!;
-    _loadUserProfile();
-  }
-
-  // Carica il profilo dell'utente dal database Firebase
-  void _loadUserProfile() async {
-    userRef = FirebaseDatabase.instance.ref().child('users').child(user.uid);
-
-    // Recupera i dati dal database
-    final snapshot = await userRef.get();
-    if (snapshot.exists) {
-      final userData = snapshot.value as Map<dynamic, dynamic>;
-      setState(() {
-        profileImageUrl = userData['profile_image'] ?? 'url_default_image';
-        userName = userData['name'] ?? 'Nome Utente';
-        friends = userData['friends'] ?? {};
-      });
-    }
-  }
-
-  void signUserOut() {
-    FirebaseAuth.instance.signOut();
-  }
-
-  void addFriend(String userId, String friendId) async {
-    // Aggiungi l'ID dell'amico alla lista amici dell'utente
-    DatabaseReference userRef =
-        FirebaseDatabase.instance.ref().child('users').child(userId);
-    await userRef.child('friends').child(friendId).set(true);
-
-    // Aggiungi l'ID dell'utente alla lista amici dell'amico
-    DatabaseReference friendRef =
-        FirebaseDatabase.instance.ref().child('users').child(friendId);
-    await friendRef.child('friends').child(userId).set(true);
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // Otteniamo l'utente autenticato
+    User user = FirebaseAuth.instance.currentUser!;
+
+    // Dati hardcoded
+    const String profileImagePath =
+        'lib/images/google.png'; // Percorso immagine
+    const String userName = 'Mario Rossi'; // Nome fittizio
+    const String matricola = '745040'; // Matricola fittizia
+    const String tipoCorso =
+        'Corso di Laurea Magistrale Biennale'; // Tipo corso
+    const String corsoStudio =
+        'INFORMATICA E INNOVAZIONE DIGITALE'; // Corso di studio
+
     return Scaffold(
-      //backgroundColor: Colors.grey[300],
       appBar: AppBar(
         backgroundColor: Colors.grey[900],
         title: const Text(
@@ -67,7 +28,9 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         actions: [
           TextButton.icon(
-            onPressed: signUserOut,
+            onPressed: () {
+              FirebaseAuth.instance.signOut();
+            },
             label: const Text(
               'Logout',
               style: TextStyle(
@@ -82,47 +45,92 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
       body: SingleChildScrollView(
-        child: Column(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 20),
+              // Foto profilo
+              const CircleAvatar(
+                radius: 50,
+                backgroundImage: AssetImage(profileImagePath),
+              ),
+              const SizedBox(height: 20),
+              // Nome utente
+              const Text(
+                userName,
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              // Email utente
+              Text(
+                user.email!,
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey,
+                ),
+              ),
+              const SizedBox(height: 30),
+              // Divider per separare le informazioni
+              const Divider(
+                thickness: 2,
+              ),
+              const SizedBox(height: 20),
+              // Matricola
+              _buildInfoRow(Icons.perm_identity, 'Matricola', matricola),
+              const SizedBox(height: 20),
+              // Tipo di Corso
+              _buildInfoRow(Icons.book, 'Tipo di Corso', tipoCorso),
+              const SizedBox(height: 20),
+              // Corso di Studio
+              _buildInfoRow(Icons.school, 'Corso di Studio', corsoStudio),
+              const SizedBox(height: 30),
+              // Divider per separare le sezioni
+              const Divider(
+                thickness: 2,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Funzione di aiuto per creare righe di informazioni
+  Widget _buildInfoRow(IconData icon, String label, String value) {
+    return Row(
+      children: [
+        Icon(
+          icon,
+          size: 30,
+          color: Colors.grey[700],
+        ),
+        const SizedBox(width: 20),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 20),
-            // Foto profilo
-            CircleAvatar(
-              radius: 50,
-              backgroundImage: NetworkImage(profileImageUrl),
-            ),
-            const SizedBox(height: 10),
-            // Nome utente
             Text(
-              userName,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              label,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 5),
-            // Email utente
             Text(
-              user.email!,
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
-            ),
-            const SizedBox(height: 20),
-            // Lista amici o attività recenti
-            ListTile(
-              leading: const Icon(Icons.group),
-              title: const Text('Amici'),
-              subtitle: Text('${friends.length} amici'),
-              onTap: () {
-                // Naviga alla lista amici
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.settings),
-              title: const Text('Impostazioni account'),
-              onTap: () {
-                // Naviga alle impostazioni
-              },
+              value,
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.grey,
+              ),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }
