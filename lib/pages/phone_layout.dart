@@ -4,14 +4,14 @@ import 'package:progetto_esame/pages/booking_page.dart';
 import 'package:progetto_esame/pages/profile_page.dart';
 import 'package:progetto_esame/pages/home_page.dart';
 
-class MainLayout extends StatefulWidget {
-  const MainLayout({super.key});
+class PhoneLayout extends StatefulWidget {
+  const PhoneLayout({super.key});
 
   @override
-  State<MainLayout> createState() => _MainLayoutState();
+  State<PhoneLayout> createState() => _PhoneLayoutState();
 }
 
-class _MainLayoutState extends State<MainLayout> {
+class _PhoneLayoutState extends State<PhoneLayout> {
   int currentPage = 0;
   final PageController _page = PageController();
 
@@ -53,7 +53,7 @@ class _MainLayoutState extends State<MainLayout> {
         },
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: FaIcon(FontAwesomeIcons.houseChimneyMedical),
+            icon: FaIcon(FontAwesomeIcons.house),
             label: 'Home',
           ),
           BottomNavigationBarItem(

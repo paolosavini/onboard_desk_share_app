@@ -5,6 +5,9 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -16,6 +19,7 @@ class HomePage extends StatelessWidget {
               Center(
                 child: Column(
                   children: [
+                    Text('$screenWidth, $screenHeight'),
                     Icon(
                       Icons.home,
                       size: 50,

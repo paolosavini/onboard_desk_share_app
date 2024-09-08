@@ -11,7 +11,7 @@ class ProfilePage extends StatelessWidget {
 
     // Dati hardcoded
     const String profileImagePath =
-        'lib/images/google.png'; // Percorso immagine
+        'lib/images/mario_rossi.png'; // Percorso immagine
     const String userName = 'Mario Rossi'; // Nome fittizio
     const String matricola = '745040'; // Matricola fittizia
     const String tipoCorso =
