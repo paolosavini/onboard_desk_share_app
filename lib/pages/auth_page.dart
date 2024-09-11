@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:progetto_esame/pages/phone_layout.dart'; // rinominato
-import 'package:progetto_esame/pages/tablet_pc_layout.dart'; // nuovo layout
+import 'package:progetto_esame/pages/layout/phone_layout.dart';
+import 'package:progetto_esame/pages/layout/tablet_pc_layout.dart';
 import 'package:progetto_esame/pages/login_or_register_page.dart';
 
 class AuthPage extends StatelessWidget {
@@ -9,7 +9,7 @@ class AuthPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ottiene la larghezza dello schermo
+    // Ottengo la larghezza dello schermo
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(

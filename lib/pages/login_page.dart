@@ -69,26 +69,32 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Ottengo la larghezza dello schermo
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    // Impostiamo un valore massimo per la larghezza del campo di testo e del pulsante
+    double maxWidth = 800.0;
+
     return Scaffold(
       backgroundColor: Colors.grey[300],
       body: SafeArea(
         child: Center(
-          // fix per l'errore di overlay della tastiera
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const SizedBox(height: 50),
+                const SizedBox(height: 40),
 
-                //logo
-                const Icon(
-                  Icons.lock,
-                  size: 100,
+                // Logo
+                Center(
+                  child: Image.asset(
+                    'lib/images/logo_uni.png',
+                  ),
                 ),
 
-                const SizedBox(height: 50),
+                const SizedBox(height: 40),
 
-                // bentornato, ci sei mancato!
+                // Testo di benvenuto
                 Text(
                   'Bentornato, ci sei mancato!',
                   style: TextStyle(
@@ -99,33 +105,27 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 25),
 
-                // email textfield
-                MyTextField(
-                  controller: emailController,
-                  hintText: 'Email',
-                  obscureText: false,
-                ),
-
-                const SizedBox(height: 10),
-
-                // password textfield
-                MyTextField(
-                  controller: passwordController,
-                  hintText: 'Password',
-                  obscureText: true,
-                ),
-
-                const SizedBox(height: 10),
-
-                // password dimenticata?
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 25.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                // SizedBox per email e password che si adatta alla larghezza
+                SizedBox(
+                  width: screenWidth < 600
+                      ? double.infinity
+                      : maxWidth, // Usa una larghezza massima su desktop
+                  child: Column(
                     children: [
-                      Text(
-                        'Ha dimenticato la password?',
-                        style: TextStyle(color: Colors.grey[600]),
+                      // email textfield
+                      MyTextField(
+                        controller: emailController,
+                        hintText: 'Email',
+                        obscureText: false,
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      // password textfield
+                      MyTextField(
+                        controller: passwordController,
+                        hintText: 'Password',
+                        obscureText: true,
                       ),
                     ],
                   ),
@@ -133,15 +133,20 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 25),
 
-                //sign in button
-                MyButton(
-                  text: "Accedi",
-                  onTap: signUserIn,
+                // pulsante "Accedi"
+                SizedBox(
+                  width: screenWidth < 600
+                      ? double.infinity
+                      : maxWidth, // Usa una larghezza massima su desktop
+                  child: MyButton(
+                    text: "Accedi",
+                    onTap: signUserIn,
+                  ),
                 ),
 
                 const SizedBox(height: 30),
 
-                // oppure continua con
+                // Sezione "Oppure continua con"
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 25.0),
                   child: Row(
@@ -171,7 +176,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 30),
 
-                // google + apple sign in buttons
+                // bottoni google e apple
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -181,13 +186,13 @@ class _LoginPageState extends State<LoginPage> {
                     SizedBox(width: 25),
 
                     // apple button
-                    SquareTile(imagePath: 'lib/images/apple.png')
+                    SquareTile(imagePath: 'lib/images/apple.png'),
                   ],
                 ),
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 30),
 
-                //non sei registrato? registrati adesso
+                // Sezione per la registrazione
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

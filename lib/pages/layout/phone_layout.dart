@@ -51,6 +51,9 @@ class _PhoneLayoutState extends State<PhoneLayout> {
             );
           });
         },
+        backgroundColor: Colors.amber[700],
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.black38,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: FaIcon(FontAwesomeIcons.house),

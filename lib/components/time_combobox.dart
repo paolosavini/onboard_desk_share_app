@@ -35,7 +35,7 @@ class _TimeComboBoxState extends State<TimeComboBox> {
     return DropdownButton<String>(
       // Imposta a false per limitare la larghezza del combobox
       isExpanded: false,
-      // Imposta la altezza massima del combobox una volta premuto
+      // Imposta l'altezza massima del combobox una volta premuto
       menuMaxHeight: 150,
       value: _selectedTime.isNotEmpty ? _selectedTime : null,
       onChanged: (String? newValue) {

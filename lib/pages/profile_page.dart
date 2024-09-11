@@ -6,7 +6,7 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Otteniamo l'utente autenticato
+    // Ottengo l'utente autenticato
     User user = FirebaseAuth.instance.currentUser!;
 
     // Dati hardcoded
@@ -21,10 +21,10 @@ class ProfilePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey[900],
+        backgroundColor: Colors.amber[200],
         title: const Text(
           'Il mio profilo',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Colors.black),
         ),
         actions: [
           TextButton.icon(
@@ -34,12 +34,12 @@ class ProfilePage extends StatelessWidget {
             label: const Text(
               'Logout',
               style: TextStyle(
-                color: Colors.white, // Colore bianco per il testo
+                color: Colors.black, // Colore nero per il testo
               ),
             ),
             icon: const Icon(
               Icons.logout,
-              color: Colors.white, // Colore bianco per l'icona
+              color: Colors.black, // Colore nero per l'icona
             ),
           ),
         ],

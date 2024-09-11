@@ -96,26 +96,32 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Otteniamo la larghezza dello schermo
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    // Impostiamo un valore massimo per la larghezza del campo di testo e del pulsante
+    double maxWidth = 800.0;
+
     return Scaffold(
       backgroundColor: Colors.grey[300],
       body: SafeArea(
         child: Center(
-          // fix per l'errore di overlay della tastiera
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const SizedBox(height: 50),
+                const SizedBox(height: 40),
 
-                //logo
-                const Icon(
-                  Icons.lock,
-                  size: 50,
+                // Logo
+                Center(
+                  child: Image.asset(
+                    'lib/images/logo_uni.png',
+                  ),
                 ),
 
-                const SizedBox(height: 50),
+                const SizedBox(height: 40),
 
-                // creiamo un account!
+                // Testo di benvenuto
                 Text(
                   'Creiamo un account!',
                   style: TextStyle(
@@ -126,42 +132,57 @@ class _RegisterPageState extends State<RegisterPage> {
 
                 const SizedBox(height: 25),
 
-                // email textfield
-                MyTextField(
-                  controller: emailController,
-                  hintText: 'Email',
-                  obscureText: false,
-                ),
+                // SizedBox per email, password e conferma password che si adatta alla larghezza
+                SizedBox(
+                  width: screenWidth < 600
+                      ? double.infinity
+                      : maxWidth, // Usa una larghezza massima su desktop
+                  child: Column(
+                    children: [
+                      // email textfield
+                      MyTextField(
+                        controller: emailController,
+                        hintText: 'Email',
+                        obscureText: false,
+                      ),
 
-                const SizedBox(height: 10),
+                      const SizedBox(height: 10),
 
-                // password textfield
-                MyTextField(
-                  controller: passwordController,
-                  hintText: 'Password',
-                  obscureText: true,
-                ),
+                      // password textfield
+                      MyTextField(
+                        controller: passwordController,
+                        hintText: 'Password',
+                        obscureText: true,
+                      ),
 
-                const SizedBox(height: 10),
+                      const SizedBox(height: 10),
 
-                // conferma password textfield
-                MyTextField(
-                  controller: confirmPasswordController,
-                  hintText: 'Conferma Password',
-                  obscureText: true,
+                      // conferma password textfield
+                      MyTextField(
+                        controller: confirmPasswordController,
+                        hintText: 'Conferma Password',
+                        obscureText: true,
+                      ),
+                    ],
+                  ),
                 ),
 
                 const SizedBox(height: 25),
 
-                //sign in button
-                MyButton(
-                  text: "Registrati",
-                  onTap: signUserUp,
+                // pulsante "Registrati"
+                SizedBox(
+                  width: screenWidth < 600
+                      ? double.infinity
+                      : maxWidth, // Usa una larghezza massima su desktop
+                  child: MyButton(
+                    text: "Registrati",
+                    onTap: signUserUp,
+                  ),
                 ),
 
                 const SizedBox(height: 25),
 
-                // oppure continua con
+                // Sezione "Oppure continua con"
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 25.0),
                   child: Row(
@@ -180,10 +201,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                       ),
                       Expanded(
-                        child: Divider(
-                          thickness: 0.5,
-                          color: Colors.grey[400],
-                        ),
+                        child: Divider(thickness: 0.5, color: Colors.grey[400]),
                       ),
                     ],
                   ),
@@ -191,23 +209,23 @@ class _RegisterPageState extends State<RegisterPage> {
 
                 const SizedBox(height: 25),
 
-                // google + apple sign in buttons
+                // Bottoni di accesso tramite Google e Apple
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // google button
+                    // Google button
                     SquareTile(imagePath: 'lib/images/google.png'),
 
                     SizedBox(width: 25),
 
-                    // apple button
-                    SquareTile(imagePath: 'lib/images/apple.png')
+                    // Apple button
+                    SquareTile(imagePath: 'lib/images/apple.png'),
                   ],
                 ),
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 30),
 
-                //non sei registrato? registrati adesso
+                // Sezione per il login se l'utente ha già un account
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

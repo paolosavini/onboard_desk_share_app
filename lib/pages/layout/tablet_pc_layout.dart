@@ -36,18 +36,18 @@ class _TabletPcLayoutState extends State<TabletPcLayout> {
           Container(
             width: screenWidth *
                 0.25, // Occupa il 25% della larghezza dello schermo
-            color: Colors.yellow[100], // Imposta sfondo giallo
+            color: Colors.amber[700],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 50), // Spazio dall'alto
+                const SizedBox(height: 50),
                 // Immagine del logo
                 Center(
                   child: Image.asset(
                     'lib/images/logo_uni.png',
                   ),
                 ),
-                const SizedBox(height: 30), // Spazio dopo l'immagine
+                const SizedBox(height: 30),
                 // Elementi della sidebar
                 _buildDrawerItem(
                   icon: FontAwesomeIcons.house,
@@ -117,7 +117,7 @@ class _TabletPcLayoutState extends State<TabletPcLayout> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-        color: isSelected ? Colors.yellow[300] : Colors.transparent,
+        color: isSelected ? Colors.amber[200] : Colors.transparent,
         child: Row(
           children: [
             FaIcon(

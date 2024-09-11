@@ -46,7 +46,7 @@ class FirstStep extends StatelessWidget {
                       color: Colors.black,
                     ),
                   ),
-                  // Spazio vuoto per separare il testo dall'immagine
+                  // Spazio per separare il testo dall'immagine
                   const SizedBox(width: 10),
                   Image.asset(
                     'lib/images/desk.png',
@@ -87,7 +87,7 @@ class FirstStep extends StatelessWidget {
                       color: Colors.black,
                     ),
                   ),
-                  // Spazio vuoto per separare il testo dall'immagine
+                  // Spazio per separare il testo dall'immagine
                   const SizedBox(width: 10),
                   Image.asset(
                     'lib/images/meeting-room.png',

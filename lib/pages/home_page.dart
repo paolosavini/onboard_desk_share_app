@@ -5,9 +5,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
-    double screenHeight = MediaQuery.of(context).size.height;
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -19,7 +16,6 @@ class HomePage extends StatelessWidget {
               Center(
                 child: Column(
                   children: [
-                    Text('$screenWidth, $screenHeight'),
                     Icon(
                       Icons.home,
                       size: 50,
@@ -38,39 +34,47 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+
               // Sezione delle Cards
-              GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  _buildHomeCard(
-                    context,
-                    icon: Icons.schedule,
-                    title: 'Orario Lezioni',
-                    description: "Visualizza l'orario completo",
-                  ),
-                  _buildHomeCard(
-                    context,
-                    icon: Icons.assignment,
-                    title: 'Esami',
-                    description: 'Consulta i prossimi esami',
-                  ),
-                  _buildHomeCard(
-                    context,
-                    icon: Icons.event,
-                    title: 'Eventi',
-                    description: 'Scopri gli eventi futuri',
-                  ),
-                  _buildHomeCard(
-                    context,
-                    icon: Icons.book,
-                    title: 'Materiali Didattici',
-                    description: 'Accedi ai materiali',
-                  ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  // Calcolo il numero di colonne in base alla larghezza dello schermo
+                  int crossAxisCount = constraints.maxWidth >= 700 ? 4 : 2;
+
+                  return GridView.count(
+                    crossAxisCount: crossAxisCount,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      _buildHomeCard(
+                        context,
+                        icon: Icons.schedule,
+                        title: 'Orario Lezioni',
+                        description: "Visualizza l'orario completo",
+                      ),
+                      _buildHomeCard(
+                        context,
+                        icon: Icons.assignment,
+                        title: 'Esami',
+                        description: 'Consulta i prossimi esami',
+                      ),
+                      _buildHomeCard(
+                        context,
+                        icon: Icons.event,
+                        title: 'Eventi',
+                        description: 'Scopri gli eventi futuri',
+                      ),
+                      _buildHomeCard(
+                        context,
+                        icon: Icons.book,
+                        title: 'Materiali Didattici',
+                        description: 'Accedi ai materiali',
+                      ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 30),
 
@@ -138,6 +142,7 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 title,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
