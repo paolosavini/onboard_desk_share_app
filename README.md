@@ -1,9 +1,13 @@
 # onboard_desk_share_app
 
 Nome: Paolo
+
 Cognome: Savini
+
 Matricola: 331995
+
 Titolo: Applicazione per la condivizione degli spazi universitari fra studenti.
+
 
 L'idea alla base di questa applicazione è quella di poter prenotare con il proprio account una scrivania e/o una sala presso un edificio a scelta, allo scopo di studiare da soli o insieme ad amici/colleghi.
 Inizialmente l'avevo pensata sia per enti privati che per studenti, ma poi man mano che andava avanti lo sviluppo o pensato di "snellire" la complessità del progetto prendendo solo gli stundenti dell'Università di Urbino come principali utilizzatori.
